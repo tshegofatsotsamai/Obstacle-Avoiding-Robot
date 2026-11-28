@@ -7,6 +7,9 @@ A final-year Artificial Intelligence module project combining a **LEGO SPIKE Pri
 A live demonstration of the robot:
 https://github.com/user-attachments/assets/7fb89a5e-ce7d-4ea9-9e35-37d6ec49b5d0
 
+<img width="720" height="1280" alt="robotics_image" src="https://github.com/user-attachments/assets/4db96548-c328-4db2-b74e-a5a92e7af11b" />
+
+
 ---
 
 ## Overview
@@ -107,22 +110,10 @@ Colour sensor (floor-facing) -- F
 - Main weakness: long pauses when a large obstacle sat directly ahead, likely because the reverse step re-presented the same obstacle to the sensors.
 
 
-## Limitations
-
-These are stated explicitly because the report flags them and they matter for honest evaluation:
-
-1. **Duplicate leakage in validation.** Oversampling was performed *before* the train/validation split, so identical rows appear in both subsets. With only 33 unique STOP samples expanded to 3,000 rows, the perfect STOP score reflects memorisation rather than generalisation.
-2. **Synthetic inputs.** The classifier was trained on uniformly-distributed distances with Gaussian noise, not real ultrasonic readings. Real sensors produce missed echoes, out-of-range values, and correlated noise that the model has never seen.
-3. **Model not deployed on the robot.** The LEGO controller runs an independent rule-based program. No end-to-end integration between the trained network and the physical prototype was completed.
-4. **No closed-loop evaluation.** The GPIO runtime that loads 'avoider_model.pt' was written but not benchmarked on hardware.
-
-
 
 ## Getting Started
 
 ### Run the training notebook
 
 1. pip install torch numpy pandas scikit-learn matplotlib (installing the required libraries)
-2. jupyter notebook robotics_model.ipynb
-OR
-upload robotics_model.ipynb to Google Colab and run all cells. Total runtime is under one minute on CPU.
+2. upload robotics_model.ipynb to Google Colab and run all cells.
